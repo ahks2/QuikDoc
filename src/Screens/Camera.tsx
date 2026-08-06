@@ -1,14 +1,39 @@
 import { TouchableOpacity, StyleSheet, Text, View } from "react-native";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { vs, s } from "react-native-size-matters";
 import { AppColors } from "../Assets/AppColors";
+import { CameraView, useCameraPermissions } from "expo-camera";
 
 const Camera = () => {
+  const cameraRef = useRef(null);
+  const [permission, getCameraPermission] = useCameraPermissions();
+  useEffect(() => {
+    if (!permission?.granted) {
+      getCameraPermission();
+    }
+  }, []);
+
+  const Capturephoto = async () => {
+    if (cameraRef.current) {
+      const photo = await cameraRef.current.takePictureAsync();
+    }
+  };
+
+  if (!permission?.granted) {
+    return <View />;
+  }
+
   return (
     <View style={styles.container}>
-      <View style={styles.cameraContainer}></View>
+      <View style={styles.cameraContainer}>
+        <CameraView
+          ref={cameraRef}
+          facing="back"
+          style={StyleSheet.absoluteFill}
+        />
+      </View>
       <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.button}>
+        <TouchableOpacity style={styles.button} onPress={Capturephoto}>
           <View style={styles.innerButton} />
         </TouchableOpacity>
       </View>
@@ -19,14 +44,23 @@ const Camera = () => {
 export default Camera;
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "white" },
+  container: {
+    flex: 1,
+    backgroundColor: "white",
+    justifyContent: "center",
+    alignItems: "center",
+  },
   cameraContainer: {
     height: "80%",
+    width: "95%",
+    top: vs(10),
     justifyContent: "center",
     alignItems: "center",
   },
   buttonContainer: {
-    height: "15%",
+    height: "20%",
+    top: vs(5),
+
     justifyContent: "center",
     alignItems: "center",
   },

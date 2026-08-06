@@ -1,5 +1,6 @@
 {
   "expo": {
+    "plugins":[["expo-camera",{"cameraPermission":"Allow $(PRODUCT_NAME) to access your camera"}]],
     "name": "Quikdoc",
     "slug": "Quikdoc",
     "version": "1.0.0",
