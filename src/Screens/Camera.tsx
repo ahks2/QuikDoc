@@ -3,19 +3,35 @@ import React, { useEffect, useRef } from "react";
 import { vs, s } from "react-native-size-matters";
 import { AppColors } from "../Assets/AppColors";
 import { CameraView, useCameraPermissions } from "expo-camera";
+import * as MediaLibrary from "expo-media-library";
 
 const Camera = () => {
   const cameraRef = useRef(null);
   const [permission, getCameraPermission] = useCameraPermissions();
+  const [mediaPermission, requestMediaPermission] =
+    MediaLibrary.usePermissions();
   useEffect(() => {
     if (!permission?.granted) {
       getCameraPermission();
     }
+    if (!mediaPermission?.granted) {
+      requestMediaPermission();
+    }
   }, []);
 
   const Capturephoto = async () => {
-    if (cameraRef.current) {
+    if (!cameraRef.current) return;
+
+    try {
       const photo = await cameraRef.current.takePictureAsync();
+
+      console.log(photo.uri);
+
+      const asset = await MediaLibrary.createAssetAsync(photo.uri);
+
+      console.log(asset);
+    } catch (e) {
+      console.log(e);
     }
   };
 

@@ -1,6 +1,19 @@
 {
   "expo": {
-    "plugins":[["expo-camera",{"cameraPermission":"Allow $(PRODUCT_NAME) to access your camera"}]],
+    "plugins": [
+      [
+        "expo-camera",
+        { "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera" }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow access to your photos.",
+          "savePhotosPermission": "Allow QuikDoc to save photos."
+        }
+      ]
+    ],
+
     "name": "Quikdoc",
     "slug": "Quikdoc",
     "version": "1.0.0",

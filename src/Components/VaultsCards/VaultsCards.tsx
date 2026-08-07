@@ -2,17 +2,13 @@ import { StyleSheet, Text, View } from "react-native";
 import React from "react";
 import { vs, s } from "react-native-size-matters";
 import { AppColors } from "../../Assets/AppColors";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { MaterialCommunityIcons, AntDesign } from "@expo/vector-icons";
 
 const VaultsCards = ({ documentName, documentLogo }) => {
   return (
     <View style={styles.container}>
       <View style={styles.logoContainer}>
-        <MaterialCommunityIcons
-          name={documentLogo}
-          size={s(75)}
-          color={AppColors.primary}
-        />
+        <AntDesign name={documentLogo} size={s(75)} color={AppColors.primary} />
       </View>
       <View style={styles.textContainer}>
         <Text style={styles.text} numberOfLines={3}>

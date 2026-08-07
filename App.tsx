@@ -3,15 +3,14 @@ import Safeareaview from "./src/Components/SafeAreaView/Safeareaview";
 import AppHeader from "./src/Components/Header/AppHeader";
 import BottomNavigation from "./src/Navigation/BottomNavigation";
 import { NavigationContainer } from "@react-navigation/native";
+import MainAppNavigation from "./src/Navigation/MainAppNavigation";
 
 export default function App() {
   return (
     <Safeareaview>
       <AppHeader />
       <View style={styles.container}>
-        <NavigationContainer>
-          <BottomNavigation />
-        </NavigationContainer>
+        <MainAppNavigation />
       </View>
     </Safeareaview>
   );
