@@ -1,35 +1,25 @@
 {
   "expo": {
-    "plugins": [
-      [
-        "expo-camera",
-        { "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera" }
-      ],
-      [
-        "expo-media-library",
-        {
-          "photosPermission": "Allow access to your photos.",
-          "savePhotosPermission": "Allow QuikDoc to save photos."
-        }
-      ]
-    ],
-
-    "name": "Quikdoc",
+    "name": "QuickDoc",
     "slug": "Quikdoc",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
+
     "ios": {
       "supportsTablet": true
     },
+
     "android": {
+      "package": "com.amirhosseinkhoshsorour.quickdoc",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -37,8 +27,31 @@
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
+
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow QuickDoc to access your camera"
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow QuickDoc to access your photos.",
+          "savePhotosPermission": "Allow QuickDoc to save photos."
+        }
+      ]
+    ],
+
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+
+    "extra": {
+      "eas": {
+        "projectId": "322da077-e156-4cd7-86b7-f457227ead2f"
+      }
     }
   }
 }

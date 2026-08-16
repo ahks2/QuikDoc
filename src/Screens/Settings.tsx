@@ -6,80 +6,104 @@ import {
   Button,
   Image,
   Alert,
+  TouchableOpacity,
 } from "react-native";
 import React, { useState } from "react";
 import { vs, s } from "react-native-size-matters";
+import { Feather } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
+import { AppColors } from "../Assets/AppColors";
+import PrivacyPolicy from "../Components/PrivacyPolicy";
+import ReportAProblem from "../Components/ReportAProblem";
+import TermsofService from "../Components/TermsofService";
 
 const Settings = () => {
   const navigation = useNavigation();
-
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-  const handleLogin = async () => {
-    if (email === "" || password === "") {
-      Alert.alert("Error", "Please enter your email and password.");
-      return;
-    }
-
-    try {
-      const response = await fetch("https://quickdoc.webwaki.ir/login.php", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email,
-          password: password,
-        }),
-      });
-
-      const data = await response.json();
-
-      console.log("LOGIN RESPONSE:", data);
-
-      if (data.success) {
-        Alert.alert("Success", "Login successful!");
-
-        console.log("User:", data.user);
-        console.log("Token:", data.token);
-
-        // We will securely store the token here later.
-      } else {
-        Alert.alert("Login failed", data.message);
-      }
-    } catch (error) {
-      console.log("LOGIN ERROR:", error);
-
-      Alert.alert("Connection Error", "Could not connect to the server.");
-    }
-  };
+  const [supportPage, setSupportPage] = useState("");
 
   return (
     <View style={styles.container}>
-      <Image style={styles.profileImage} />
-
-      <TextInput
-        value={email}
-        onChangeText={setEmail}
-        placeholder="Email"
-        keyboardType="email-address"
-        autoCapitalize="none"
-        style={styles.input}
-      />
-
-      <TextInput
-        value={password}
-        onChangeText={setPassword}
-        placeholder="Password"
-        secureTextEntry={true}
-        style={styles.input}
-      />
-
-      <Button title="Sign In" onPress={handleLogin} />
-
-      <Button title="Sign Up" onPress={() => navigation.navigate("SignUp")} />
+      {supportPage ? (
+        <View style={{ flex: 1, backgroundColor: "white" }}>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              padding: s(10),
+            }}
+          >
+            <TouchableOpacity
+              onPress={() => setSupportPage("")}
+              style={{
+                backgroundColor: AppColors.primary,
+                paddingHorizontal: s(15),
+                paddingVertical: vs(6),
+                borderRadius: s(8),
+              }}
+            >
+              <Text style={{ color: "white" }}>Back</Text>
+            </TouchableOpacity>
+          </View>
+          {supportPage === "Privacy Policy" && <PrivacyPolicy />}
+          {supportPage === "Terms of Service" && <TermsofService />}
+          {supportPage === "Report a Problem" && <ReportAProblem />}
+        </View>
+      ) : (
+        <>
+          <View
+            style={{
+              flex: 0.5,
+              marginTop: vs(20),
+              marginLeft: s(12),
+            }}
+          >
+            <Text
+              style={{
+                fontWeight: "600",
+                marginBottom: vs(15),
+              }}
+            >
+              SUPPORT
+            </Text>
+            <TouchableOpacity
+              style={styles.supportButtons}
+              onPress={() => setSupportPage("Privacy Policy")}
+            >
+              <Text>Privacy Policy</Text>
+              <Feather name="chevron-right" size={s(20)} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.supportButtons}
+              onPress={() => setSupportPage("Terms of Service")}
+            >
+              <Text>Terms of Service</Text>
+              <Feather name="chevron-right" size={s(20)} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.supportButtons}
+              onPress={() => setSupportPage("Report a Problem")}
+            >
+              <Text>Report a Problem</Text>
+              <Feather name="chevron-right" size={s(20)} />
+            </TouchableOpacity>
+          </View>
+          <View
+            style={{
+              flex: 0.5,
+              justifyContent: "flex-end",
+              marginBottom: vs(15),
+              marginLeft: s(15),
+            }}
+          >
+            <Text style={{ fontWeight: "600" }}>QuikDoc</Text>
+            <Text>Version 1.0.0</Text>
+            <View style={{ height: vs(10) }}></View>
+            <Text>Created with 💜 by</Text>
+            <Text>AmirHossein Khoshsorour</Text>
+          </View>
+        </>
+      )}
     </View>
   );
 };
@@ -89,24 +113,14 @@ export default Settings;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
   },
-
-  profileImage: {
-    height: s(130),
-    width: s(100),
-    backgroundColor: "grey",
-    borderRadius: s(50),
-    marginBottom: s(20),
-  },
-
-  input: {
-    paddingLeft: s(10),
+  supportButtons: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: s(10),
     height: vs(40),
-    width: "80%",
-    borderWidth: s(1),
-    borderRadius: s(10),
-    marginBottom: s(20),
+    alignItems: "center",
+    paddingLeft: s(15),
+    paddingRight: s(15),
   },
 });

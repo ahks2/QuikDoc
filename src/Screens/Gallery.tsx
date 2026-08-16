@@ -33,32 +33,45 @@ const GalleryScreen = ({ route }) => {
       const savedPhotos = await AsyncStorage.getItem("myPhotos");
 
       if (!savedPhotos) {
+        setPhotos([]);
         return;
       }
 
       const allPhotos = JSON.parse(savedPhotos);
 
-      // Only show photos of this type
       const filteredPhotos = allPhotos.filter((photo) => photo.type === type);
 
       const photosWithUri = [];
 
       for (const photo of filteredPhotos) {
-        const assetInfo = await MediaLibrary.getAssetInfoAsync(photo.photoId);
+        try {
+          const assetInfo = await MediaLibrary.getAssetInfoAsync(photo.photoId);
 
-        photosWithUri.push({
-          ...photo,
-          uri: assetInfo.localUri || assetInfo.uri,
-          creationTime: assetInfo.creationTime,
-        });
+          if (!assetInfo) {
+            continue;
+          }
+
+          const uri = assetInfo.localUri || assetInfo.uri;
+
+          if (!uri) {
+            continue;
+          }
+
+          photosWithUri.push({
+            ...photo,
+            uri,
+            creationTime: assetInfo.creationTime ?? 0,
+          });
+        } catch (error) {
+          console.log("❌ Could not load asset:", photo.photoId, error);
+        }
       }
 
-      // Newest first
       photosWithUri.sort((a, b) => b.creationTime - a.creationTime);
 
       setPhotos(photosWithUri);
     } catch (error) {
-      console.log("Gallery error:", error);
+      console.error("❌ Gallery error:", error);
     }
   };
 
