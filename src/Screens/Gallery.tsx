@@ -6,6 +6,7 @@ import {
   FlatList,
   TouchableOpacity,
   Modal,
+  Platform,
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -132,7 +133,7 @@ const styles = StyleSheet.create({
   title: {
     top: vs(4),
     textAlign: "center",
-    fontSize: s(24),
+    fontSize: Platform.OS === "android" ? s(15) : s(24),
     fontWeight: "bold",
     marginBottom: vs(10),
   },

@@ -73,19 +73,18 @@ const Camera = () => {
       </View>
 
       <View style={styles.buttonContainer}>
-        <View style={{ flex: 0.6, left: vs(20) }}>
-          <TouchableOpacity
-            style={{ flex: 0.25 }}
-            onPress={() => {
-              LoadVaults();
-              setVaultsChoseModal(true);
-            }}
-          >
-            <Text style={styles.saveText}>Save to</Text>
-            <Text style={{ fontWeight: "600" }}>{outputLocation}</Text>
-          </TouchableOpacity>
-        </View>
-        <View style={{ flex: 1 }}>
+        <TouchableOpacity
+          style={{ flex: 0.4, paddingLeft: s(20) }}
+          onPress={() => {
+            LoadVaults();
+            setVaultsChoseModal(true);
+          }}
+        >
+          <Text style={styles.saveText}>Save to</Text>
+          <Text style={{ fontWeight: "600" }}>{outputLocation}</Text>
+        </TouchableOpacity>
+
+        <View style={{ flex: 0.6 }}>
           <TouchableOpacity style={styles.button} onPress={Capturephoto}>
             <View style={styles.innerButton} />
           </TouchableOpacity>
@@ -174,6 +173,7 @@ const styles = StyleSheet.create({
     top: vs(5),
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
   },
   button: {
     height: s(80),
@@ -188,6 +188,7 @@ const styles = StyleSheet.create({
       width: 0,
       height: 4,
     },
+    elevation: 6,
   },
   innerButton: {
     height: s(65),

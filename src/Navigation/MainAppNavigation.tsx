@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Gallery from "../Screens/Gallery";
 import { NavigationContainer } from "@react-navigation/native";
 import BottomNavigation from "./BottomNavigation";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 const Stack = createNativeStackNavigator();
 const MainAppNavigation = () => {
