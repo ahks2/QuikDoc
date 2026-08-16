@@ -6,6 +6,7 @@ import {
   View,
   Modal,
   TextInput,
+  Platform,
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import VaultsCards from "../Components/VaultsCards/VaultsCards";
@@ -216,17 +217,21 @@ const styles = StyleSheet.create({
 
     marginBottom: vs(15),
 
-    shadowRadius: 12,
-    shadowOpacity: 0.07,
+    shadowColor: "#000",
     shadowOffset: {
       width: 0,
       height: 4,
     },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+
+    elevation: 6,
   },
 
   overlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.5)",
+
     justifyContent: "center",
     alignItems: "center",
   },
@@ -239,7 +244,7 @@ const styles = StyleSheet.create({
   },
 
   modalTitle: {
-    fontSize: s(22),
+    fontSize: Platform.OS === "android" ? s(18) : s(22),
     fontWeight: "600",
     marginBottom: vs(20),
     textAlign: "center",
@@ -255,7 +260,7 @@ const styles = StyleSheet.create({
   },
 
   iconTitle: {
-    fontSize: s(16),
+    fontSize: Platform.OS === "android" ? s(12) : s(16),
     marginTop: vs(20),
     marginBottom: vs(10),
   },
@@ -290,12 +295,12 @@ const styles = StyleSheet.create({
   },
 
   cancelText: {
-    fontSize: s(17),
+    fontSize: Platform.OS === "android" ? s(15) : s(17),
     color: "#777",
   },
 
   addText: {
-    fontSize: s(17),
+    fontSize: Platform.OS === "android" ? s(15) : s(17),
     fontWeight: "600",
     color: AppColors.primary,
   },
